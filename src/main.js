@@ -1,5 +1,4 @@
 import Phaser from 'phaser';
-import { CapacitorGame } from '@capacitor/core';
 
 // 游戏配置
 const config = {
