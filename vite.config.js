@@ -5,7 +5,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
-    minify: 'terser',
+    minify: 'esbuild',  // 使用 esbuild 替代 terser，更快且内置
     sourcemap: false
   },
   server: {
