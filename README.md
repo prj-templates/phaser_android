@@ -127,7 +127,7 @@ adb install build-output/PhaserGame-v1.0.0.apk
 
 ## 手动打包脚本说明
 
-### build-android.js
+### build-android.cjs
 
 核心打包脚本，实现了完整的 APK 构建流程：
 
@@ -138,7 +138,7 @@ adb install build-output/PhaserGame-v1.0.0.apk
 
 ### 配置选项
 
-在 `build-android.js` 中可以修改以下配置：
+在 `build-android.cjs` 中可以修改以下配置：
 
 \`\`\`javascript
 const CONFIG = {
@@ -177,8 +177,8 @@ phaserdemo/
 │       └── mipmap-*/        # 应用图标
 ├── dist/                    # 构建输出（Web）
 ├── build-output/            # APK 构建输出
-├── build-android.js         # 手动打包脚本
-├── create-keystore.js       # 密钥创建脚本
+├── build-android.cjs        # 手动打包脚本
+├── create-keystore.cjs      # 密钥创建脚本
 ├── capacitor.config.json    # Capacitor 配置
 ├── vite.config.js           # Vite 配置
 ├── package.json
@@ -202,7 +202,7 @@ phaserdemo/
 
 **解决方案**：
 - 使用 Android Studio SDK Manager 安装对应版本的 Build Tools
-- 或修改 `build-android.js` 中的 `buildToolsVersion` 配置
+- 或修改 `build-android.cjs` 中的 `buildToolsVersion` 配置
 
 ### 3. Java 编译失败
 
@@ -260,7 +260,7 @@ adb logcat | grep PhaserGame
 
 编辑以下文件：
 - `android-template/res/values/strings.xml` - 应用名称
-- `build-android.js` 中的 `CONFIG` - 包名、版本等
+- `build-android.cjs` 中的 `CONFIG` - 包名、版本等
 - `android-template/AndroidManifest.xml` - 权限、Activity 配置
 
 ## 性能优化
@@ -280,7 +280,7 @@ adb logcat | grep PhaserGame
 ## 发布到 Google Play
 
 1. 使用发布密钥重新签名（不要使用测试密钥）
-2. 创建新密钥：修改 `create-keystore.js` 中的配置
+2. 创建新密钥：修改 `create-keystore.cjs` 中的配置
 3. 按照 Google Play 控制台的指示上传 APK
 4. 注意：首次发布需要创建 Google Play 开发者账号
 

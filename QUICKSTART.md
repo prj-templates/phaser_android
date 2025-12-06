@@ -82,7 +82,7 @@ npm run dev
 
 ## 📝 自定义配置
 
-修改 `build-android.js` 中的 CONFIG：
+修改 `build-android.cjs` 中的 CONFIG：
 
 \`\`\`javascript
 const CONFIG = {
@@ -98,6 +98,7 @@ const CONFIG = {
 
 - 查看 `README.md` 了解完整文档
 - 编辑 `src/main.js` 自定义游戏
+- 修改 `build-android.cjs` 配置应用信息
 - 修改 `android-template/` 定制 Android 应用
 
 ## 💡 提示

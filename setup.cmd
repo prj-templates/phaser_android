@@ -51,7 +51,7 @@ echo.
 
 :: 安装依赖
 echo [4/4] 安装项目依赖...
-call npm install
+call pnpm install
 if %ERRORLEVEL% NEQ 0 (
     echo ❌ 依赖安装失败
     pause
@@ -65,9 +65,9 @@ echo  设置完成！
 echo ========================================
 echo.
 echo 下一步:
-echo   1. 创建签名密钥: npm run create-keystore
-echo   2. 构建 APK:     npm run build:android
-echo   3. 开发模式:     npm run dev
+echo   1. 创建签名密钥: pnpm run create-keystore
+echo   2. 构建 APK:     pnpm run build:android
+echo   3. 开发模式:     pnpm run dev
 echo.
 pause
 

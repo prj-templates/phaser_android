@@ -75,7 +75,11 @@ function initTools() {
 function exec(cmd, options = {}) {
   console.log(`$ ${cmd}`);
   try {
-    return execSync(cmd, { 
+    // Windows 下设置控制台代码页为 UTF-8
+    const isWindows = process.platform === 'win32';
+    const fullCmd = isWindows ? `chcp 65001 >nul && ${cmd}` : cmd;
+    
+    return execSync(fullCmd, { 
       stdio: options.silent ? 'pipe' : 'inherit',
       encoding: 'utf8',
       ...options 
@@ -119,6 +123,13 @@ function copyAssets() {
   const assetsDir = path.join(CONFIG.buildDir, 'assets');
   if (fs.existsSync(CONFIG.distDir)) {
     copyDir(CONFIG.distDir, assetsDir);
+    
+    // 复制测试页面（用于调试）
+    const testHtml = path.join(CONFIG.templateDir, 'test.html');
+    if (fs.existsSync(testHtml)) {
+      fs.copyFileSync(testHtml, path.join(assetsDir, 'test.html'));
+    }
+    
     console.log('✅ 资源文件复制完成\n');
   } else {
     console.error('❌ dist 目录不存在，请先运行: npm run build');
@@ -227,13 +238,12 @@ function compileJava() {
   
   // 创建临时文件列表
   const fileListPath = path.join(CONFIG.buildDir, 'java-files.txt');
-  fs.writeFileSync(fileListPath, javaFiles.join('\n'));
+  fs.writeFileSync(fileListPath, javaFiles.join('\n'), 'utf8');
   
   const javacCmd = `"${TOOLS.javac}" -encoding UTF-8 ` +
-    `-source 1.8 -target 1.8 ` +
+    `--release 8 ` +
     `-d "${classesDir}" ` +
     `-classpath "${androidJar}" ` +
-    `-bootclasspath "${androidJar}" ` +
     `@"${fileListPath}"`;
   
   exec(javacCmd);

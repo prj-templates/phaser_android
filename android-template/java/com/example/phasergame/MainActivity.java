@@ -17,10 +17,21 @@ public class MainActivity extends Activity {
         setContentView(webView);
         
         WebSettings webSettings = webView.getSettings();
+        
+        // Enable JavaScript
         webSettings.setJavaScriptEnabled(true);
+        
+        // Enable DOM storage
         webSettings.setDomStorageEnabled(true);
+        
+        // Enable file access
         webSettings.setAllowFileAccess(true);
         webSettings.setAllowContentAccess(true);
+        webSettings.setAllowFileAccessFromFileURLs(true);
+        webSettings.setAllowUniversalAccessFromFileURLs(true);
+        
+        // Set cache mode
+        webSettings.setCacheMode(WebSettings.LOAD_DEFAULT);
         
         webView.setWebViewClient(new WebViewClient());
         

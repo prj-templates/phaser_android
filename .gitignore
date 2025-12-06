@@ -7,6 +7,5 @@ ios/
 *.keystore
 *.jks
 build-output/
-build
-
+build/
 

@@ -2,6 +2,7 @@
   "name": "phaser-capacitor-game",
   "version": "1.0.0",
   "description": "A simple game built with Phaser.js and Capacitor",
+  "type": "module",
   "main": "index.html",
   "scripts": {
     "dev": "vite",
@@ -9,8 +10,8 @@
     "preview": "vite preview",
     "cap:sync": "npx cap sync",
     "cap:open": "npx cap open android",
-    "create-keystore": "node create-keystore.js",
-    "build:android": "npm run build && node build-android.js"
+    "create-keystore": "node create-keystore.cjs",
+    "build:android": "npm run build && node build-android.cjs"
   },
   "keywords": ["phaser", "capacitor", "game", "android"],
   "author": "",

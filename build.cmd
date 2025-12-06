@@ -36,7 +36,7 @@ if not exist "my-release-key.keystore" (
 :: 构建 APK
 echo 🚀 开始构建 APK...
 echo.
-call npm run build:android
+call pnpm run build:android
 
 if %ERRORLEVEL% EQU 0 (
     echo.
