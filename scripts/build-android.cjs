@@ -11,8 +11,8 @@ const { execSync } = require('child_process');
 
 // 配置
 const CONFIG = {
-  packageName: 'com.example.phasergame',
-  appName: 'PhaserGame',
+  packageName: 'com.example.gemcrush',
+  appName: 'GemCrush',
   versionCode: '1',
   versionName: '1.0.0',
   minSdkVersion: '22',
@@ -23,13 +23,13 @@ const CONFIG = {
   buildToolsVersion: '34.0.0', // 可根据实际安装调整
   
   // 项目路径
-  projectRoot: __dirname,
-  distDir: path.join(__dirname, 'dist'),
-  templateDir: path.join(__dirname, 'android-template'),
-  buildDir: path.join(__dirname, 'build-output'),
+  projectRoot: path.join(__dirname, '..'),
+  distDir: path.join(__dirname, '..', 'dist'),
+  templateDir: path.join(__dirname, '..', 'android-template'),
+  buildDir: path.join(__dirname, '..', 'build-output'),
   
   // 签名配置
-  keystore: path.join(__dirname, 'my-release-key.keystore'),
+  keystore: path.join(__dirname, '..', 'my-release-key.keystore'),
   keystoreAlias: 'my-key-alias',
   keystorePassword: 'android123',
   keyPassword: 'android123'
@@ -241,7 +241,8 @@ function compileJava() {
   fs.writeFileSync(fileListPath, javaFiles.join('\n'), 'utf8');
   
   const javacCmd = `"${TOOLS.javac}" -encoding UTF-8 ` +
-    `--release 8 ` +
+    `--release 17 ` +
+    `-Xlint:-deprecation ` +
     `-d "${classesDir}" ` +
     `-classpath "${androidJar}" ` +
     `@"${fileListPath}"`;

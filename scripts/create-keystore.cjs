@@ -9,12 +9,12 @@ const path = require('path');
 const fs = require('fs');
 
 const CONFIG = {
-  keystore: path.join(__dirname, 'my-release-key.keystore'),
+  keystore: path.join(__dirname, '..', 'my-release-key.keystore'),
   alias: 'my-key-alias',
   password: 'android123',
   keyPassword: 'android123',
   validity: '10000', // 天数
-  dname: 'CN=PhaserGame, OU=Dev, O=MyCompany, L=City, ST=State, C=CN'
+  dname: 'CN=GemCrush, OU=Dev, O=MyCompany, L=City, ST=State, C=CN'
 };
 
 function createKeystore() {

@@ -1,12 +1,16 @@
-# Phaser.js Android 游戏 - 手动打包
+# Gem Crush - Phaser.js 消除游戏
 
-使用 Phaser.js 开发的简单平台跳跃游戏，支持手动打包为 Android APK（**无需 Gradle**）。
+使用 Phaser.js 开发的炫酷竖屏三消游戏，支持手动打包为 Android APK（**无需 Gradle**）。
 
 ## 特性
 
-- 🎮 基于 Phaser.js 3.70 的平台跳跃游戏
-- 📱 支持触摸和键盘控制
+- 🎮 **三消消除玩法** - 经典的宝石消除机制
+- 📱 **竖屏设计** - 专为移动设备优化
+- ✨ **炫酷特效** - 粒子爆炸、光晕、动画
+- 🎵 **音效系统** - 程序化音效（无需音频文件）
+- 🏆 **分数系统** - 支持连击和分数倍增
 - 🔧 **完全手动打包** - 直接使用 Android SDK 工具（javac, d8, aapt, zipalign, apksigner）
+- 💎 **模块化设计** - 使用 ES6 Class 组织代码
 - ⚡ 使用 Vite 进行快速开发
 - 🚫 **不使用 Gradle 或 Capacitor**
 
@@ -85,12 +89,12 @@ pnpm run build:android
 5. ✅ zipalign 优化 APK
 6. ✅ apksigner 签名
 
-输出: `build-output/PhaserGame-v1.0.0.apk`
+输出: `build-output/GemCrush-v1.0.0.apk`
 
 ### 6. 安装到设备
 
 ```bash
-adb install build-output/PhaserGame-v1.0.0.apk
+adb install build-output/GemCrush-v1.0.0.apk
 ```
 
 或直接将 APK 文件传输到手机安装。
@@ -100,7 +104,16 @@ adb install build-output/PhaserGame-v1.0.0.apk
 ```
 .
 ├── src/
-│   └── main.js              # Phaser 游戏代码
+│   ├── main.js              # 游戏入口
+│   ├── scenes/              # 游戏场景
+│   │   ├── MenuScene.js     # 菜单场景
+│   │   └── GameScene.js     # 游戏主场景
+│   └── game/                # 游戏逻辑模块
+│       ├── Grid.js          # 网格管理
+│       ├── Gem.js           # 宝石类
+│       ├── AudioManager.js  # 音效管理
+│       ├── ScoreManager.js  # 分数管理
+│       └── ParticleManager.js # 粒子特效
 ├── android-template/         # Android 模板
 │   ├── AndroidManifest.xml  # 应用清单
 │   ├── java/                # Java WebView 容器
@@ -124,8 +137,8 @@ adb install build-output/PhaserGame-v1.0.0.apk
 
 ```javascript
 const CONFIG = {
-  packageName: 'com.example.phasergame',  // 包名
-  appName: 'PhaserGame',                   // 应用名称
+  packageName: 'com.example.gemcrush',    // 包名
+  appName: 'GemCrush',                     // 应用名称
   versionCode: '1',                        // 版本号
   versionName: '1.0.0',                    // 版本名称
   minSdkVersion: '22',                     // 最低 Android 5.1
@@ -142,12 +155,26 @@ const CONFIG = {
 
 ## 游戏说明
 
-简单的平台跳跃游戏：
-- **目标**: 收集黄色星星
-- **控制**: 
-  - PC: 方向键移动，上键跳跃
-  - 手机: 点击左侧向左，右侧向右，点击跳跃
-- **挑战**: 避开红色炸弹
+**Gem Crush** 是一款经典的三消消除游戏：
+
+### 玩法
+- 🎯 **目标**: 点击交换相邻的宝石，形成 3 个或更多相同颜色的连线
+- 💎 **宝石类型**: 6 种颜色 - 红、绿、蓝、黄、紫、青
+- 🎮 **操作**: 
+  - 点击第一个宝石
+  - 再点击相邻的宝石进行交换
+  - 形成 3 个以上相同颜色即可消除
+- 🔥 **连击系统**: 连续消除可获得分数倍增（最高 5 倍）
+- 📊 **限制**: 30 步移动机会
+- ⭐ **得分**: 每次消除获得分数，连击获得额外奖励
+
+### 游戏特效
+- ✨ 宝石闪烁光晕效果
+- 💥 消除时的粒子爆炸
+- 🌟 星芒扩散特效
+- 🎨 彩色冲击波
+- 📈 浮动分数显示
+- 🎭 平滑的动画过渡
 
 ## 手动打包原理
 
@@ -214,7 +241,7 @@ export ANDROID_HOME=你的SDK路径  # Linux/Mac
 
 **错误**: `class file major version 65`
 
-**解决**: 已使用 `--release 8` 参数强制生成 Java 8 字节码
+**解决**: 已在 `scripts/build-android.cjs` 中使用 `--release 8` 参数强制生成 Java 8 字节码
 
 ### 4. APK 安装后黑屏
 
@@ -248,27 +275,27 @@ adb logcat | grep -E "chromium|WebView"
 
 ```bash
 # 列出 APK 内容
-unzip -l build-output/PhaserGame-v1.0.0.apk
+unzip -l build-output/GemCrush-v1.0.0.apk
 
 # 检查 assets
-unzip -l build-output/PhaserGame-v1.0.0.apk | grep assets
+unzip -l build-output/GemCrush-v1.0.0.apk | grep assets
 ```
 
 ### 验证 APK
 
 ```bash
 # 检查对齐
-zipalign -c -v 4 build-output/PhaserGame-v1.0.0.apk
+zipalign -c -v 4 build-output/GemCrush-v1.0.0.apk
 
 # 检查签名
-apksigner verify -v build-output/PhaserGame-v1.0.0.apk
+apksigner verify -v build-output/GemCrush-v1.0.0.apk
 ```
 
 ### 实时查看日志
 
 ```bash
 adb logcat -c  # 清空日志
-adb logcat | grep PhaserGame  # 过滤应用日志
+adb logcat | grep -i "gemcrush\|chromium"  # 过滤应用日志
 ```
 
 ## 性能优化
@@ -306,21 +333,44 @@ adb logcat | grep PhaserGame  # 过滤应用日志
 
 5. **上传到 Google Play Console**
 
-## 自定义游戏
+## 代码架构
 
-编辑 `src/main.js` 来修改游戏逻辑：
+### 模块化设计
 
+游戏使用 ES6 Class 进行模块化组织：
+
+**场景 (Scenes)**
+- `MenuScene` - 主菜单，包含标题和开始按钮
+- `GameScene` - 游戏主场景，协调各个管理器
+
+**游戏逻辑 (Game Logic)**
+- `Grid` - 网格管理类，处理宝石网格、匹配检测、掉落逻辑
+- `Gem` - 宝石类，管理单个宝石的外观、动画和交互
+- `AudioManager` - 音效管理器，使用 Web Audio API 生成程序化音效
+- `ScoreManager` - 分数管理器，处理计分、连击、步数
+- `ParticleManager` - 粒子特效管理器，创建爆炸和视觉效果
+
+### 核心算法
+
+**匹配检测**
 ```javascript
-import Phaser from 'phaser';
+// Grid.js 中的匹配算法
+getMatches(row, col) {
+  // 检测横向和纵向的连续相同宝石
+  // 返回匹配的宝石数组
+}
+```
 
-const config = {
-  type: Phaser.AUTO,
-  width: 800,
-  height: 600,
-  // 你的游戏配置...
-};
+**掉落与填充**
+```javascript
+// 消除后的掉落逻辑
+async dropGems() {
+  // 从下往上扫描，填充空位
+}
 
-const game = new Phaser.Game(config);
+async fillEmpty() {
+  // 从顶部生成新宝石
+}
 ```
 
 ## 许可证
