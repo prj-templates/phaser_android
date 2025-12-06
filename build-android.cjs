@@ -16,7 +16,7 @@ const CONFIG = {
   versionCode: '1',
   versionName: '1.0.0',
   minSdkVersion: '22',
-  targetSdkVersion: '33',
+  targetSdkVersion: '35',
   
   // 路径配置（需要用户设置 ANDROID_HOME 环境变量）
   androidHome: process.env.ANDROID_HOME || process.env.ANDROID_SDK_ROOT,
@@ -155,14 +155,15 @@ function prepareResources() {
     copyDir(templateResDir, resDir);
   }
   
-  // 创建一个简单的图标（如果不存在）
+  // 创建简单的图标（如果不存在）
   const mipmapDirs = ['mipmap-mdpi', 'mipmap-hdpi', 'mipmap-xhdpi', 'mipmap-xxhdpi', 'mipmap-xxxhdpi'];
   for (const mipmapDir of mipmapDirs) {
     const dir = path.join(resDir, mipmapDir);
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
-    // 创建简单的图标占位符（使用 drawable XML）
+    
+    // 创建 ic_launcher.xml (主图标)
     const iconXml = `<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="48dp"
@@ -176,7 +177,7 @@ function prepareResources() {
         android:fillColor="#ffffff"
         android:pathData="M24,12c-6.6,0 -12,5.4 -12,12s5.4,12 12,12 12,-5.4 12,-12 -5.4,-12 -12,-12z"/>
 </vector>`;
-    fs.writeFileSync(path.join(dir, 'ic_launcher_foreground.xml'), iconXml);
+    fs.writeFileSync(path.join(dir, 'ic_launcher.xml'), iconXml);
   }
   
   console.log('✅ 资源准备完成\n');
@@ -271,7 +272,7 @@ function packageApk() {
   const resourcesApk = path.join(CONFIG.buildDir, 'bin', 'resources.ap_');
   const unsignedApk = path.join(CONFIG.buildDir, 'app-unsigned.apk');
   const assetsDir = path.join(CONFIG.buildDir, 'assets');
-  const classesD ex = path.join(CONFIG.buildDir, 'classes.dex');
+  const classesDex = path.join(CONFIG.buildDir, 'classes.dex');
   
   // 复制 resources.ap_ 作为基础
   fs.copyFileSync(resourcesApk, unsignedApk);
