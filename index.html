@@ -2,27 +2,23 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Phaser Game</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
-            background-color: #000;
-        }
-        #game-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100vw;
-            height: 100vh;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#6366f1">
+    <title>Capacitor Demo</title>
+    <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
-    <div id="game-container"></div>
+    <div class="app">
+        <header class="header">
+            <h1>Capacitor Demo</h1>
+            <p>Native Capabilities Showcase</p>
+        </header>
+        
+        <main class="cards-grid" id="app-container">
+            <!-- Cards will be dynamically loaded -->
+        </main>
+    </div>
+    
     <script type="module" src="/src/main.js"></script>
 </body>
 </html>
-

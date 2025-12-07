@@ -1,24 +1,42 @@
 {
-  "name": "phaser-android-game",
+  "name": "capacitor-demo",
   "version": "1.0.0",
-  "description": "A Phaser.js game with manual Android APK build (no Gradle)",
+  "description": "Capacitor native capabilities demo app",
   "type": "module",
   "main": "index.html",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "create-keystore": "node scripts/create-keystore.cjs",
-    "build:android": "npm run build && node scripts/build-android.cjs"
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync",
+    "cap:open": "npx cap open android",
+    "android": "npm run build && npx cap sync && npx cap open android"
   },
-  "keywords": ["phaser", "android", "game", "manual-build"],
+  "keywords": [
+    "capacitor",
+    "android",
+    "native",
+    "demo"
+  ],
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "phaser": "^3.70.0"
+    "@capacitor/android": "^7.4.4",
+    "@capacitor/app": "^7.1.0",
+    "@capacitor/camera": "^7.0.2",
+    "@capacitor/core": "^7.4.4",
+    "@capacitor/device": "^7.0.2",
+    "@capacitor/filesystem": "^7.1.5",
+    "@capacitor/geolocation": "^7.1.6",
+    "@capacitor/haptics": "^7.0.2",
+    "@capacitor/local-notifications": "^7.0.3",
+    "@capacitor/network": "^7.0.2",
+    "@capacitor/share": "^7.0.2"
   },
   "devDependencies": {
-    "vite": "^5.0.0"
+    "@capacitor/cli": "^7.4.4",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.6"
   }
 }
-
