@@ -55,6 +55,86 @@ body {
   font-weight: 500;
 }
 
+/* Tabs Navigation */
+.tabs-nav {
+  display: flex;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 0 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.tab-button {
+  padding: 12px 28px;
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--card-border);
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  min-width: 150px;
+}
+
+.tab-button::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: transparent;
+  transition: background 0.25s;
+}
+
+.tab-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.tab-button.active {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--card-border);
+  color: var(--text-primary);
+  box-shadow: 0 -2px 8px rgba(99, 102, 241, 0.2);
+  transform: translateY(-2px);
+}
+
+.tab-button.active::after {
+  background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+}
+
+/* Tab Content */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.tab-content {
+  display: none;
+  animation: fadeIn 0.3s;
+  background: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid var(--card-border);
+  padding-top: 20px;
+  min-height: 400px;
+}
+
+.tab-content.active {
+  display: block;
+}
+
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -225,9 +305,126 @@ body {
   }
 }
 
+/* Game card specific styles */
+.game-card {
+  max-width: 100%;
+}
+
+/* Game Overlay - Fullscreen */
+.game-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.3s;
+}
+
+.game-overlay-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: max(env(safe-area-inset-top), 16px) 20px 16px;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.game-info-bar {
+  display: flex;
+  gap: 20px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.game-info-bar span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.game-info-bar strong {
+  color: var(--primary);
+  font-size: 1.1rem;
+}
+
+.game-exit-btn {
+  padding: 8px 20px;
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  border-radius: 8px;
+  color: #fca5a5;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.game-exit-btn:hover {
+  background: rgba(239, 68, 68, 0.3);
+  border-color: #ef4444;
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.game-overlay-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+#phaser-game-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+#phaser-game-container canvas {
+  display: block;
+  border-radius: 12px;
+}
+
+/* Compass styles */
+#compass-display {
+  animation: fadeIn 0.3s;
+}
+
+/* Input styles */
+.clipboard-input {
+  outline: none;
+}
+
+.clipboard-input:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+/* Tab navigation mobile optimization */
 @media (max-width: 768px) {
   .header h1 {
     font-size: 2rem;
+  }
+  
+  .tabs-nav {
+    padding: 0 16px;
+    gap: 3px;
+  }
+  
+  .tab-button {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    min-width: 0;
+    flex: 1;
   }
   
   .cards-grid {
@@ -238,6 +435,118 @@ body {
   
   .card {
     padding: 20px;
+  }
+  
+  /* Compass mobile adjustments */
+  #compass-display > div {
+    width: 220px !important;
+    height: 220px !important;
+  }
+  
+  #compass-display svg,
+  #compass-needle {
+    width: 220px !important;
+    height: 220px !important;
+  }
+  
+  #compass-display svg circle:first-child {
+    r: 105;
+  }
+  
+  #compass-display svg text {
+    font-size: 16px;
+  }
+  
+  /* Game overlay mobile */
+  .game-overlay-header {
+    padding: max(env(safe-area-inset-top), 12px) 16px 12px;
+  }
+  
+  .game-info-bar {
+    gap: 12px;
+    font-size: 0.85rem;
+  }
+  
+  .game-info-bar strong {
+    font-size: 1rem;
+  }
+  
+  .game-exit-btn {
+    padding: 6px 16px;
+    font-size: 0.9rem;
+  }
+  
+  .game-overlay-content {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header h1 {
+    font-size: 1.75rem;
+  }
+  
+  .header p {
+    font-size: 0.9rem;
+  }
+  
+  .tab-button {
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    gap: 4px;
+  }
+  
+  .card-icon {
+    font-size: 2.5rem;
+  }
+  
+  .card-title {
+    font-size: 1.3rem;
+  }
+  
+  .card-description {
+    font-size: 0.85rem;
+  }
+  
+  .btn {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+  
+  /* Compass extra small screens */
+  #compass-display > div {
+    width: 200px !important;
+    height: 200px !important;
+  }
+  
+  #compass-display svg,
+  #compass-needle {
+    width: 200px !important;
+    height: 200px !important;
+  }
+  
+  #heading-degrees {
+    font-size: 2rem !important;
+  }
+  
+  #heading-direction {
+    font-size: 1rem !important;
+  }
+  
+  /* Game overlay extra small */
+  .game-info-bar {
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.8rem;
+  }
+  
+  .game-exit-btn {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+  
+  .game-overlay-content {
+    padding: 12px;
   }
 }
 

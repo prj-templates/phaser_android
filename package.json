@@ -25,14 +25,19 @@
     "@capacitor/android": "^7.4.4",
     "@capacitor/app": "^7.1.0",
     "@capacitor/camera": "^7.0.2",
+    "@capacitor/clipboard": "^7.0.1",
     "@capacitor/core": "^7.4.4",
     "@capacitor/device": "^7.0.2",
     "@capacitor/filesystem": "^7.1.5",
     "@capacitor/geolocation": "^7.1.6",
     "@capacitor/haptics": "^7.0.2",
     "@capacitor/local-notifications": "^7.0.3",
+    "@capacitor/motion": "^7.0.1",
     "@capacitor/network": "^7.0.2",
-    "@capacitor/share": "^7.0.2"
+    "@capacitor/screen-orientation": "^7.0.1",
+    "@capacitor/share": "^7.0.2",
+    "@capacitor/status-bar": "^7.0.1",
+    "phaser": "^3.87.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.4.4",

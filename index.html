@@ -14,8 +14,22 @@
             <p>Native Capabilities Showcase</p>
         </header>
         
-        <main class="cards-grid" id="app-container">
-            <!-- Cards will be dynamically loaded -->
+        <nav class="tabs-nav">
+            <button class="tab-button active" data-tab="basic">📱 基础演示</button>
+            <button class="tab-button" data-tab="games">🎮 游戏演示</button>
+        </nav>
+        
+        <main>
+            <div class="tab-content active" id="tab-basic">
+                <div class="cards-grid" id="basic-container">
+                    <!-- Basic demo cards will be dynamically loaded -->
+                </div>
+            </div>
+            <div class="tab-content" id="tab-games">
+                <div class="cards-grid" id="games-container">
+                    <!-- Game demo cards will be dynamically loaded -->
+                </div>
+            </div>
         </main>
     </div>
     
