@@ -1,8 +1,8 @@
 import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.example.capacitordemo',
-  appName: 'Capacitor Demo',
+  appId: 'com.example.brainmaster',
+  appName: '头脑大师',
   webDir: 'dist',
   server: {
     androidScheme: 'https'

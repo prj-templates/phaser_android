@@ -3,36 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#6366f1">
-    <title>Capacitor Demo</title>
+    <title>头脑大师 - Brain Master</title>
     <link rel="stylesheet" href="/src/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.87.0/dist/phaser.min.js"></script>
 </head>
 <body>
-    <div class="app">
-        <header class="header">
-            <h1>Capacitor Demo</h1>
-            <p>Native Capabilities Showcase</p>
-        </header>
-        
-        <nav class="tabs-nav">
-            <button class="tab-button active" data-tab="basic">📱 基础演示</button>
-            <button class="tab-button" data-tab="games">🎮 游戏演示</button>
-        </nav>
-        
-        <main>
-            <div class="tab-content active" id="tab-basic">
-                <div class="cards-grid" id="basic-container">
-                    <!-- Basic demo cards will be dynamically loaded -->
-                </div>
-            </div>
-            <div class="tab-content" id="tab-games">
-                <div class="cards-grid" id="games-container">
-                    <!-- Game demo cards will be dynamically loaded -->
-                </div>
-            </div>
-        </main>
-    </div>
-    
+    <div id="app-container"></div>
     <script type="module" src="/src/main.js"></script>
 </body>
 </html>

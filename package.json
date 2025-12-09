@@ -1,7 +1,7 @@
 {
-  "name": "capacitor-demo",
+  "name": "brain-master",
   "version": "1.0.0",
-  "description": "Capacitor native capabilities demo app",
+  "description": "头脑大师 - 益智游戏集合",
   "type": "module",
   "main": "index.html",
   "scripts": {

@@ -1,4 +1,4 @@
-package com.example.capacitordemo;
+package com.example.brainmaster;
 
 import com.getcapacitor.BridgeActivity;
 

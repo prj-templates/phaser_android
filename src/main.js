@@ -1,100 +1,122 @@
-// Basic demos
-import CameraModule from './modules/CameraModule.js';
-import GeolocationModule from './modules/GeolocationModule.js';
-import DeviceModule from './modules/DeviceModule.js';
-import NetworkModule from './modules/NetworkModule.js';
-import NotificationModule from './modules/NotificationModule.js';
-import HapticsModule from './modules/HapticsModule.js';
-import ShareModule from './modules/ShareModule.js';
-import FilesystemModule from './modules/FilesystemModule.js';
-import BatteryModule from './modules/BatteryModule.js';
-import ScreenOrientationModule from './modules/ScreenOrientationModule.js';
-import AppStateModule from './modules/AppStateModule.js';
-import ClipboardModule from './modules/ClipboardModule.js';
-import StatusBarModule from './modules/StatusBarModule.js';
+// Main Application Entry Point
 
-// Game/Interactive demos
-import MotionSensorGameModule from './modules/MotionSensorGameModule.js';
-import CompassModule from './modules/CompassModule.js';
+import NavigationManager from './ui/NavigationManager.js';
+import CategoryScreen from './ui/CategoryScreen.js';
+import GamesListScreen from './ui/GamesListScreen.js';
+import GameScreen from './ui/GameScreen.js';
 
-class App {
+class BrainTrainingApp {
   constructor() {
-    this.basicContainer = document.getElementById('basic-container');
-    this.gamesContainer = document.getElementById('games-container');
-    
-    // Basic demos - organized by category
-    this.basicModules = [
-      // Media & Camera
-      new CameraModule(),
-      
-      // Location & Sensors
-      new GeolocationModule(),
-      new CompassModule(),
-      
-      // Device Information
-      new DeviceModule(),
-      new BatteryModule(),
-      new NetworkModule(),
-      
-      // System Integration
-      new AppStateModule(),
-      new ScreenOrientationModule(),
-      new StatusBarModule(),
-      
-      // User Interaction
-      new NotificationModule(),
-      new HapticsModule(),
-      new ShareModule(),
-      new ClipboardModule(),
-      
-      // Storage
-      new FilesystemModule()
-    ];
-    
-    // Game/Interactive demos
-    this.gameModules = [
-      new MotionSensorGameModule()
-    ];
+    this.appContainer = document.getElementById('app-container');
+    this.currentScreenComponent = null;
     
     this.init();
   }
-  
+
   init() {
-    // Render basic modules
-    this.basicModules.forEach(module => {
-      this.basicContainer.appendChild(module.render());
+    // Show loading state
+    this.showLoading();
+
+    // Try to lock to landscape orientation (if supported)
+    this.setLandscapeOrientation();
+
+    // Listen to navigation changes
+    NavigationManager.onNavigate((state) => {
+      this.renderScreen(state);
     });
-    
-    // Render game modules
-    this.gameModules.forEach(module => {
-      this.gamesContainer.appendChild(module.render());
-    });
-    
-    // Setup tab navigation
-    this.setupTabNavigation();
+
+    // Small delay to ensure smooth initial load
+    setTimeout(() => {
+      this.hideLoading();
+      // Start with categories screen
+      NavigationManager.navigateTo('categories');
+    }, 500);
   }
-  
-  setupTabNavigation() {
-    const tabButtons = document.querySelectorAll('.tab-button');
-    const tabContents = document.querySelectorAll('.tab-content');
-    
-    tabButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        const targetTab = button.dataset.tab;
-        
-        // Remove active class from all buttons and contents
-        tabButtons.forEach(btn => btn.classList.remove('active'));
-        tabContents.forEach(content => content.classList.remove('active'));
-        
-        // Add active class to clicked button and corresponding content
-        button.classList.add('active');
-        document.getElementById(`tab-${targetTab}`).classList.add('active');
-      });
-    });
+
+  async setLandscapeOrientation() {
+    try {
+      // Try to lock orientation in Capacitor/Cordova environment
+      if (typeof window.Capacitor !== 'undefined') {
+        try {
+          const { ScreenOrientation } = await import('@capacitor/screen-orientation');
+          await ScreenOrientation.lock({ orientation: 'landscape' });
+          console.log('✓ Landscape orientation locked (Capacitor)');
+        } catch (err) {
+          console.log('⚠ Capacitor orientation lock failed:', err.message);
+        }
+      } else if (screen.orientation && typeof screen.orientation.lock === 'function') {
+        // Web API
+        await screen.orientation.lock('landscape');
+        console.log('✓ Landscape orientation locked (Web API)');
+      } else {
+        console.log('⚠ Orientation lock not available');
+      }
+    } catch (error) {
+      // Orientation lock not supported or failed, that's okay
+      console.log('⚠ Orientation lock error:', error.message);
+    }
+  }
+
+  showLoading() {
+    this.appContainer.innerHTML = `
+      <div class="loading-screen">
+        <div class="loading-content">
+          <div class="loading-spinner">🧠</div>
+          <h2>头脑大师</h2>
+          <p>加载中...</p>
+        </div>
+      </div>
+    `;
+  }
+
+  hideLoading() {
+    const loadingScreen = this.appContainer.querySelector('.loading-screen');
+    if (loadingScreen) {
+      loadingScreen.style.opacity = '0';
+      setTimeout(() => {
+        loadingScreen.remove();
+      }, 300);
+    }
+  }
+
+  async renderScreen(state) {
+    // Add fade effect
+    this.appContainer.style.opacity = '0.8';
+
+    // Destroy previous screen component
+    if (this.currentScreenComponent && this.currentScreenComponent.destroy) {
+      this.currentScreenComponent.destroy();
+    }
+
+    // Clear container
+    this.appContainer.innerHTML = '';
+
+    // Render appropriate screen
+    switch (state.screen) {
+      case 'categories':
+        this.currentScreenComponent = new CategoryScreen(this.appContainer);
+        this.currentScreenComponent.render();
+        break;
+
+      case 'games':
+        this.currentScreenComponent = new GamesListScreen(this.appContainer, state.category);
+        this.currentScreenComponent.render();
+        break;
+
+      case 'game':
+        this.currentScreenComponent = new GameScreen(this.appContainer, state.game);
+        this.currentScreenComponent.render();
+        break;
+    }
+
+    // Fade in
+    setTimeout(() => {
+      this.appContainer.style.opacity = '1';
+    }, 50);
   }
 }
 
 // Initialize app when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
-  new App();
+  new BrainTrainingApp();
 });
